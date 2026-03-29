@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakhshan Zulfiqar | CEO, SmartSphere Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e0c872;
+            --gold-dark: #a8873a;
+            --navy: #0a1628;
+            --navy-light: #111f3a;
+            --navy-card: #0f1a30;
+            --text: #e8e6e1;
+            --text-muted: #8a95a8;
+            --border: #1e2d4a;
+            --white: #f5f3ef;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--navy);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(10, 22, 40, 0.92);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+        nav.scrolled { box-shadow: 0 2px 40px rgba(0,0,0,0.4); }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center; height: 72px;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700; color: var(--gold);
+            text-decoration: none; letter-spacing: 1px;
+        }
+        .nav-links { display: flex; list-style: none; gap: 1.8rem; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 0.82rem; font-weight: 500;
+            letter-spacing: 0.5px; text-transform: uppercase;
+            transition: color 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .hamburger {
+            display: none; flex-direction: column; cursor: pointer;
+            gap: 5px; background: none; border: none; padding: 4px;
+        }
+        .hamburger span { width: 24px; height: 2px; background: var(--gold); transition: all 0.3s; display: block; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* COMMON */
+        section { padding: 110px 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            color: var(--text-muted); margin-bottom: 3.5rem;
+            font-size: 1.05rem; max-width: 650px;
+        }
+        .gold-line {
+            width: 50px; height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+            margin-bottom: 1.5rem;
+        }
+        .fade-up {
+            opacity: 0; transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .btn {
+            padding: 0.85rem 2.2rem; border-radius: 4px;
+            font-size: 0.9rem; font-weight: 600; text-decoration: none;
+            transition: all 0.3s; cursor: pointer; border: none;
+            display: inline-flex; align-items: center; gap: 0.5rem; letter-spacing: 0.5px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+        .btn-outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold-dark); }
+        .btn-outline:hover { background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh; display: flex; align-items: center;
+            position: relative; overflow: hidden; padding-top: 72px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 30%, rgba(30,45,74,0.5) 0%, transparent 55%);
+        }
+        .hero-accent-line {
+            position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.4;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 750px; }
+        .hero-badge {
+            display: inline-block; padding: 0.4rem 1.2rem;
+            border: 1px solid var(--gold-dark); border-radius: 3px;
+            font-size: 0.78rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+            background: rgba(201,168,76,0.06);
+        }
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 800;
+            line-height: 1.1; margin-bottom: 1rem; color: var(--white);
+        }
+        .hero-name .gold { color: var(--gold); }
+        .hero-title {
+            font-size: 1.2rem; color: var(--gold-light); font-weight: 500;
+            margin-bottom: 1.5rem; letter-spacing: 0.5px;
+        }
+        .hero-bio {
+            font-size: 1.05rem; color: var(--text-muted);
+            max-width: 580px; margin-bottom: 2.5rem; line-height: 1.8;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .hero-decoration {
+            position: absolute; right: 8%; top: 50%;
+            transform: translateY(-50%); width: 320px; height: 320px; opacity: 0.08;
+        }
+        .hero-decoration::before {
+            content: ''; position: absolute; inset: 0;
+            border: 2px solid var(--gold); border-radius: 50%;
+            animation: rotate-slow 30s linear infinite;
+        }
+        .hero-decoration::after {
+            content: ''; position: absolute; inset: 40px;
+            border: 1px solid var(--gold); border-radius: 50%;
+            animation: rotate-slow 20s linear infinite reverse;
+        }
+        @keyframes rotate-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* ABOUT */
+        #about { background: var(--navy-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+        .about-monogram {
+            width: 100%; max-width: 320px; aspect-ratio: 1;
+            border: 2px solid var(--border); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--navy); position: relative; margin: 0 auto;
+        }
+        .about-monogram::before {
+            content: ''; position: absolute; top: -8px; right: -8px; bottom: -8px; left: -8px;
+            border: 1px solid rgba(201,168,76,0.15); border-radius: 12px;
+        }
+        .about-monogram span {
+            font-family: 'Playfair Display', serif; font-size: 5rem;
+            font-weight: 800; color: var(--gold); opacity: 0.8;
+        }
+        .about-text p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.02rem; }
+        .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .highlight-item {
+            display: flex; align-items: flex-start; gap: 0.75rem;
+            padding: 1rem; background: var(--navy); border: 1px solid var(--border); border-radius: 6px;
+        }
+        .highlight-icon {
+            width: 36px; height: 36px; border-radius: 6px;
+            background: rgba(201,168,76,0.1); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1rem; flex-shrink: 0; color: var(--gold);
+        }
+        .highlight-text { font-size: 0.88rem; font-weight: 500; color: var(--text); line-height: 1.4; }
+        .highlight-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 400; }
+
+        /* SKILLS */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 1rem; }
+        .skill-item {
+            text-align: center; padding: 1.4rem 0.8rem;
+            background: var(--navy-card); border: 1px solid var(--border);
+            border-radius: 8px; transition: all 0.3s;
+        }
+        .skill-item:hover {
+            border-color: var(--gold-dark); transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .skill-icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+        .skill-item h4 { font-size: 0.78rem; font-weight: 600; color: var(--text); letter-spacing: 0.3px; }
+
+        /* VENTURE */
+        #venture { background: var(--navy-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .venture-showcase {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+        }
+        .venture-visual {
+            background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(10,22,40,0.9));
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 3rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .venture-visual::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+        }
+        .venture-visual .icon { font-size: 4rem; margin-bottom: 1rem; display: block; }
+        .venture-visual .company-name {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem;
+            color: var(--gold); font-weight: 700;
+        }
+        .venture-visual .company-type {
+            font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px;
+            text-transform: uppercase; margin-top: 0.5rem;
+        }
+        .venture-details h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.6rem;
+            color: var(--white); margin-bottom: 1rem;
+        }
+        .venture-details p { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.8; }
+        .venture-meta { display: flex; flex-direction: column; gap: 0.75rem; }
+        .venture-meta-item {
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.75rem 1rem; background: var(--navy); border: 1px solid var(--border);
+            border-radius: 6px; font-size: 0.9rem;
+        }
+        .venture-meta-icon { color: var(--gold); font-size: 1.1rem; width: 24px; text-align: center; }
+        .venture-meta-text { color: var(--text); font-weight: 500; }
+        .venture-meta-text span { color: var(--text-muted); font-weight: 400; }
+
+        /* PUBLICATIONS */
+        #publications { background: var(--navy-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .publications-list { display: flex; flex-direction: column; gap: 1.25rem; }
+        .pub-card {
+            background: var(--navy); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1.75rem 2rem;
+            display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem;
+            align-items: center; transition: all 0.3s;
+        }
+        .pub-card:hover { border-color: rgba(201,168,76,0.3); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+        .pub-icon {
+            width: 48px; height: 48px; border-radius: 8px;
+            background: rgba(201,168,76,0.08); display: flex;
+            align-items: center; justify-content: center; font-size: 1.3rem;
+            flex-shrink: 0; border: 1px solid rgba(201,168,76,0.15);
+        }
+        .pub-content h3 { font-size: 1rem; color: var(--white); margin-bottom: 0.35rem; font-weight: 600; line-height: 1.4; }
+        .pub-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; }
+        .pub-journal { font-size: 0.82rem; color: var(--gold); font-weight: 500; }
+        .pub-year { font-size: 0.78rem; color: var(--text-muted); }
+        .pub-citations {
+            padding: 0.4rem 0.9rem; background: rgba(201,168,76,0.08);
+            border: 1px solid rgba(201,168,76,0.2); border-radius: 4px;
+            font-size: 0.78rem; font-weight: 600; color: var(--gold);
+            white-space: nowrap; text-align: center;
+        }
+        .pub-citations span { display: block; font-size: 0.68rem; color: var(--text-muted); font-weight: 400; }
+
+        /* EXHIBITIONS */
+        #exhibitions { }
+        .exhibitions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.25rem; }
+        .exhibition-card {
+            background: var(--navy-card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 2rem 1.5rem; text-align: center;
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .exhibition-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .exhibition-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+        .exhibition-card:hover::before { opacity: 1; }
+        .exhibition-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+        .exhibition-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.2rem;
+            color: var(--white); margin-bottom: 0.35rem;
+        }
+        .exhibition-card .location { color: var(--gold-light); font-size: 0.82rem; font-weight: 500; }
+
+        /* CONTACT */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.6rem;
+            margin-bottom: 1rem; color: var(--white);
+        }
+        .contact-info > p { color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .contact-item-icon {
+            width: 48px; height: 48px; border-radius: 8px;
+            background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; flex-shrink: 0;
+        }
+        .contact-item-text span {
+            display: block; font-size: 0.75rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1px; font-weight: 500; margin-bottom: 0.15rem;
+        }
+        .contact-item-text strong { font-weight: 600; color: var(--text); font-size: 0.92rem; }
+        .contact-item-text .sub { font-weight: 400; color: var(--text-muted); font-size: 0.85rem; display: block; margin-top: 0.15rem; }
+
+        .contact-form {
+            background: var(--navy-card); padding: 2.5rem;
+            border-radius: 10px; border: 1px solid var(--border);
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label {
+            display: block; font-size: 0.82rem; font-weight: 600;
+            margin-bottom: 0.5rem; color: var(--text);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.9rem 1rem; background: var(--navy);
+            border: 1px solid var(--border); border-radius: 6px;
+            color: var(--text); font-size: 0.95rem; font-family: inherit;
+            transition: border-color 0.3s; outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--gold-dark); }
+        .form-group textarea { height: 130px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn-submit { width: 100%; padding: 1rem; font-size: 0.9rem; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .form-success { display: none; text-align: center; padding: 2rem; color: var(--gold); font-weight: 600; font-size: 1.05rem; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--border); }
+        footer p { color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.3px; }
+        footer .footer-gold { color: var(--gold); }
+
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 44px; height: 44px; background: var(--gold-dark);
+            border: none; border-radius: 4px; color: var(--navy);
+            font-size: 1.2rem; cursor: pointer;
+            opacity: 0; visibility: hidden; transition: all 0.3s;
+            z-index: 999; display: flex; align-items: center; justify-content: center; font-weight: 700;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--gold); transform: translateY(-2px); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .about-grid, .venture-showcase, .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-monogram { max-width: 220px; }
+            .hero-decoration { display: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 72px; left: 0; right: 0;
+                background: rgba(10,22,40,0.98); flex-direction: column;
+                align-items: center; padding: 2rem 0; gap: 1.5rem;
+                transform: translateY(-120%); transition: transform 0.3s;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.open { transform: translateY(0); }
+            .hamburger { display: flex; }
+            section { padding: 80px 1.25rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+            .pub-card { grid-template-columns: 1fr; gap: 0.75rem; }
+            .pub-icon { display: none; }
+            .pub-citations { justify-self: start; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .exhibitions-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .exhibitions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">RZ</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#venture">Venture</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#exhibitions">Exhibitions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-accent-line"></div>
+        <div class="container hero-content fade-up">
+            <div class="hero-badge">CEO &bull; Researcher &bull; Entrepreneur</div>
+            <h1 class="hero-name">Rakhshan<br><span class="gold">Zulfiqar</span></h1>
+            <p class="hero-title">CEO, SmartSphere Technologies FZ-LLC &mdash; Dubai, UAE</p>
+            <p class="hero-bio">Tech entrepreneur, researcher, and academic leader with 15+ years in academia. Published in Elsevier and Springer journals. Exhibited at GITEX, Web Summit, LEAP, and more. Currently completing a PhD with thesis submitted.</p>
+            <div class="hero-buttons">
+                <a href="#venture" class="btn btn-gold">Explore My Work &#8594;</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-decoration"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="fade-up">
+                    <div class="about-monogram"><span>RZ</span></div>
+                </div>
+                <div class="about-text fade-up">
+                    <div class="section-label">About</div>
+                    <div class="gold-line"></div>
+                    <h2 class="section-title">About Me</h2>
+                    <p>I am a tech entrepreneur, researcher, and academic leader with over 15 years of experience in academia. As the CEO of SmartSphere Technologies FZ-LLC based in Dubai, I lead the company's vision in delivering innovative technology solutions.</p>
+                    <p>I am currently in the final stages of my PhD with my thesis submitted. My research has been published in top-ranked journals including Elsevier and Springer. I have showcased innovations at major global tech events including GITEX, Web Summit, Bridge Summit, LEAP, and STEP Dubai.</p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">&#9733;</div>
+                            <div>
+                                <div class="highlight-text">CEO, SmartSphere Technologies</div>
+                                <div class="highlight-sub">FZ-LLC, Dubai, UAE</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">&#127891;</div>
+                            <div>
+                                <div class="highlight-text">PhD Researcher</div>
+                                <div class="highlight-sub">Thesis Submitted &mdash; Final Stages</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">&#128218;</div>
+                            <div>
+                                <div class="highlight-text">15+ Years in Academia</div>
+                                <div class="highlight-sub">Teaching &amp; Research</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">&#128220;</div>
+                            <div>
+                                <div class="highlight-text">Published Researcher</div>
+                                <div class="highlight-sub">Elsevier &amp; Springer Journals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+            <div class="fade-up">
+                <div class="section-label">Expertise</div>
+                <div class="gold-line"></div>
+                <h2 class="section-title">Skills & Competencies</h2>
+                <p class="section-subtitle">Core areas of expertise spanning technology, research, and business leadership.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item fade-up"><span class="skill-icon">&#9733;</span><h4>Leadership</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#129302;</span><h4>AI / ML</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128225;</span><h4>Wireless Sensor Networks</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128300;</span><h4>Research &amp; Development</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128200;</span><h4>Business Strategy</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#127891;</span><h4>Academic Teaching</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128202;</span><h4>Data Science</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128640;</span><h4>Entrepreneurship</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#129504;</span><h4>Neural Networks</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128268;</span><h4>IoT</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128256;</span><h4>Metaheuristic Algorithms</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#128203;</span><h4>Project Management</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#9997;</span><h4>Technical Writing</h4></div>
+                <div class="skill-item fade-up"><span class="skill-icon">&#127908;</span><h4>Public Speaking</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENTURE -->
+    <section id="venture">
+        <div class="container">
+            <div class="fade-up">
+                <div class="section-label">Venture</div>
+                <div class="gold-line"></div>
+                <h2 class="section-title">SmartSphere Technologies</h2>
+                <p class="section-subtitle">Leading innovation from Dubai to the world.</p>
+            </div>
+            <div class="venture-showcase">
+                <div class="venture-visual fade-up">
+                    <span class="icon">&#127963;</span>
+                    <div class="company-name">SmartSphere<br>Technologies</div>
+                    <div class="company-type">FZ-LLC &bull; Dubai, UAE</div>
+                </div>
+                <div class="venture-details fade-up">
+                    <h3>Building the Future of Technology</h3>
+                    <p>SmartSphere Technologies FZ-LLC is my technology company headquartered in Dubai. We specialize in delivering cutting-edge solutions spanning AI, IoT, and digital transformation. The company bridges the gap between academic research and real-world technology applications, serving clients across the region and beyond.</p>
+                    <div class="venture-meta">
+                        <div class="venture-meta-item">
+                            <span class="venture-meta-icon">&#128205;</span>
+                            <span class="venture-meta-text">Dubai, United Arab Emirates</span>
+                        </div>
+                        <div class="venture-meta-item">
+                            <span class="venture-meta-icon">&#127963;</span>
+                            <span class="venture-meta-text">Free Zone LLC <span>&mdash; FZ-LLC</span></span>
+                        </div>
+                        <div class="venture-meta-item">
+                            <span class="venture-meta-icon">&#9881;</span>
+                            <span class="venture-meta-text">AI, IoT &amp; Digital Transformation</span>
+                        </div>
+                        <div class="venture-meta-item">
+                            <span class="venture-meta-icon">&#127760;</span>
+                            <span class="venture-meta-text">Exhibited at GITEX, Web Summit, LEAP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+        <div class="container">
+            <div class="fade-up">
+                <div class="section-label">Research</div>
+                <div class="gold-line"></div>
+                <h2 class="section-title">Publications</h2>
+                <p class="section-subtitle">Peer-reviewed research published in internationally recognized journals and conferences.</p>
+            </div>
+            <div class="publications-list">
+                <div class="pub-card fade-up">
+                    <div class="pub-icon">&#128196;</div>
+                    <div class="pub-content">
+                        <h3>Novel metaheuristic routing algorithm with optimized energy and enhanced coverage for WSNs</h3>
+                        <div class="pub-meta">
+                            <span class="pub-journal">Ad Hoc Networks &mdash; Elsevier</span>
+                            <span class="pub-year">R Zulfiqar et al., 2023</span>
+                        </div>
+                    </div>
+                    <div class="pub-citations">28<span>Citations</span></div>
+                </div>
+                <div class="pub-card fade-up">
+                    <div class="pub-icon">&#128196;</div>
+                    <div class="pub-content">
+                        <h3>Selection of Metaheuristic Algorithm to Design Wireless Sensor Network</h3>
+                        <div class="pub-meta">
+                            <span class="pub-journal">Automation &amp; Soft Computing</span>
+                            <span class="pub-year">R Zulfiqar et al., 2023</span>
+                        </div>
+                    </div>
+                    <div class="pub-citations">6<span>Citations</span></div>
+                </div>
+                <div class="pub-card fade-up">
+                    <div class="pub-icon">&#128196;</div>
+                    <div class="pub-content">
+                        <h3>Dapagliflozin in acute heart failure management: a systematic review and meta-analysis</h3>
+                        <div class="pub-meta">
+                            <span class="pub-journal">BMC Cardiovascular Disorders &mdash; Springer</span>
+                            <span class="pub-year">R Zulfiqar et al., 2024</span>
+                        </div>
+                    </div>
+                    <div class="pub-citations">5<span>Citations</span></div>
+                </div>
+                <div class="pub-card fade-up">
+                    <div class="pub-icon">&#128196;</div>
+                    <div class="pub-content">
+                        <h3>Autonomous Car based on Neural Network</h3>
+                        <div class="pub-meta">
+                            <span class="pub-journal">Global Conference &mdash; IEEE</span>
+                            <span class="pub-year">R Zulfiqar et al., 2022</span>
+                        </div>
+                    </div>
+                    <div class="pub-citations">&mdash;<span>Conf.</span></div>
+                </div>
+                <div class="pub-card fade-up">
+                    <div class="pub-icon">&#128196;</div>
+                    <div class="pub-content">
+                        <h3>Fighting terrorism using DEW</h3>
+                        <div class="pub-meta">
+                            <span class="pub-journal">IEEE International Conference</span>
+                            <span class="pub-year">F Saeed, R Zulfiqar et al., 2008</span>
+                        </div>
+                    </div>
+                    <div class="pub-citations">1<span>Citation</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXHIBITIONS -->
+    <section id="exhibitions">
+        <div class="container">
+            <div class="fade-up">
+                <div class="section-label">Global Presence</div>
+                <div class="gold-line"></div>
+                <h2 class="section-title">Exhibitions & Events</h2>
+                <p class="section-subtitle">Presenting and exhibiting at the world's leading technology events.</p>
+            </div>
+            <div class="exhibitions-grid">
+                <div class="exhibition-card fade-up">
+                    <span class="exhibition-icon">&#127758;</span>
+                    <h3>GITEX Global</h3>
+                    <div class="location">Dubai, UAE</div>
+                </div>
+                <div class="exhibition-card fade-up">
+                    <span class="exhibition-icon">&#127760;</span>
+                    <h3>Web Summit</h3>
+                    <div class="location">Lisbon, Portugal</div>
+                </div>
+                <div class="exhibition-card fade-up">
+                    <span class="exhibition-icon">&#127751;</span>
+                    <h3>Bridge Summit</h3>
+                    <div class="location">Global Tech Event</div>
+                </div>
+                <div class="exhibition-card fade-up">
+                    <span class="exhibition-icon">&#128640;</span>
+                    <h3>LEAP</h3>
+                    <div class="location">Riyadh, Saudi Arabia</div>
+                </div>
+                <div class="exhibition-card fade-up">
+                    <span class="exhibition-icon">&#9733;</span>
+                    <h3>STEP Dubai</h3>
+                    <div class="location">Dubai, UAE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <div class="fade-up">
+                <div class="section-label">Connect</div>
+                <div class="gold-line"></div>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Interested in collaboration, investment, or partnership opportunities?</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info fade-up">
+                    <h3>Let's Build Something Great</h3>
+                    <p>Whether you have a business proposal, research collaboration, or simply want to connect, I'd love to hear from you.</p>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">&#9993;</div>
+                        <div class="contact-item-text">
+                            <span>Email</span>
+                            <strong>engg.rakhshan@gmail.com</strong>
+                            <span class="sub">rakhshanz@smartspheretechnologies.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">&#128222;</div>
+                        <div class="contact-item-text">
+                            <span>Phone</span>
+                            <strong>+971 58 302 1931 (UAE)</strong>
+                            <span class="sub">+92 305 570 5387 (Pakistan)</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">&#127963;</div>
+                        <div class="contact-item-text">
+                            <span>Company</span>
+                            <strong>SmartSphere Technologies FZ-LLC</strong>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">&#128205;</div>
+                        <div class="contact-item-text">
+                            <span>Location</span>
+                            <strong>Dubai, UAE</strong>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form fade-up" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What's this about?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your proposal..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-submit">Send Message &#8594;</button>
+                    <div class="form-success" id="formSuccess">Message sent successfully. I'll get back to you soon.</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <span class="footer-gold">Rakhshan Zulfiqar</span> &mdash; CEO, SmartSphere Technologies FZ-LLC, Dubai</p>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">&#8593;</button>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+            backToTop.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 120) current = section.getAttribute('id');
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const success = document.getElementById('formSuccess');
+            form.querySelectorAll('input, textarea, button, label, .form-row').forEach(el => el.style.display = 'none');
+            success.style.display = 'block';
+            setTimeout(() => {
+                form.reset();
+                form.querySelectorAll('input, textarea, button, label, .form-row').forEach(el => el.style.display = '');
+                success.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
